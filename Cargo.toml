@@ -1,0 +1,28 @@
+[package]
+name = "rasio-snbp-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Aplikasi Desktop & Tablet Android 100% Rust (Dioxus 0.7 + MongoDB Atlas) untuk Rasionalisasi Nilai Rapor & Data PTN SNBP 2027"
+
+[dependencies]
+dioxus = { version = "0.7", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Optional MongoDB Atlas driver (aktif di Desktop, dimatikan di Android APK agar build 100% pure Rust tanpa masalah cross-compile C/SSL)
+mongodb = { version = "3.1", optional = true }
+tokio = { version = "1.42", features = ["rt-multi-thread", "macros", "time"], optional = true }
+futures = { version = "0.3", optional = true }
+
+[features]
+default = ["desktop"]
+mongodb-atlas = ["dep:mongodb", "dep:tokio", "dep:futures"]
+desktop = ["dioxus/desktop", "mongodb-atlas"]
+mobile = ["dioxus/mobile"]
+web = ["dioxus/web"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

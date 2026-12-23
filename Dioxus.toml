@@ -1,0 +1,14 @@
+[application]
+name = "RasioSNBP"
+default_platform = "desktop"
+
+[web.app]
+title = "RasioSNBP — Rasionalisasi Nilai Rapor 2027"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "assets"]
+
+[bundle]
+identifier = "id.rasiosnbp.app"
+publisher = "RasioSNBP"
